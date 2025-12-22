@@ -92,12 +92,12 @@ export const requestResetEmail = async (req, res) => {
     { expiresIn: '15m' },
   );
 
-  const templatePath = path.resolve('src/temlates/reset-password-email.html');
+  const templatePath = path.resolve('src/templates/reset-password-email.html');
   const templateSourse = await fs.readFile(templatePath, 'utf-8');
   const template = handlebars.compile(templateSourse);
   const html = template({
     name: user.username,
-    link: `${process.env.FRONTEND_DOMEIN}/reset-password?token=${resetToken}`,
+    link: `${process.env.FRONTEND_DOMAIN}/reset-password?token=${resetToken}`,
   });
   try {
     await sendMail({
